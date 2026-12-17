@@ -1,6 +1,6 @@
 'use strict';
 // Bump the release marker in both HTML and worker when publishing new assets.
-const version='turning45-web-02',base=self.registration.scope;
+const version='turning46-web-01',base=self.registration.scope;
 const assets=['index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'].map(path=>new URL(path,base).href);
 async function fill(){
  const responses=await Promise.all(assets.map(url=>fetch(url,{cache:'reload',credentials:'omit',redirect:'error'})));
@@ -10,7 +10,7 @@ async function fill(){
 }
 self.addEventListener('install',event=>event.waitUntil(fill().then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('turning45-web-')&&key!==version)await caches.delete(key);
+ for(const key of await caches.keys())if(/^turning(?:45|46)-web-[0-9]+$/.test(key)&&key!==version)await caches.delete(key);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
