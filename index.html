@@ -834,7 +834,7 @@ $('compare').hidden=true;$('steps').replaceChildren();$('explain').textContent='
 new ResizeObserver(()=>{draw();section()}).observe(view);
 new ResizeObserver(()=>section()).observe($('cut'));
 window.onresize=()=>{draw();section()};window.onpageshow=e=>{if(e.persisted)reset(initial())};ui();
-// turning45-web-01
+// turning45-web-02
 if(location.protocol==='https:'){
  for(const [rel,href] of [['manifest','./manifest.webmanifest'],['apple-touch-icon','./icons/icon-180.png'],['icon','./icons/icon-192.png']]){
   const link=document.createElement('link');link.rel=rel;link.href=href;document.head.append(link)
